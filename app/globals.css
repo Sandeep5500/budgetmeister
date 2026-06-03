@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  background: #05030f;
+  color: #e4e1f4;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at top, rgba(91, 61, 245, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at bottom right, rgba(255, 79, 216, 0.10) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(79, 227, 255, 0.08) 0%, transparent 55%),
+    #05030f;
+}
+
+/* Star field — multi-layer parallax with tiny dots */
+.starfield {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.starfield::before, .starfield::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background-image:
+    radial-gradient(1px 1px at 25% 30%, white, transparent 50%),
+    radial-gradient(1px 1px at 70% 15%, white, transparent 50%),
+    radial-gradient(1.5px 1.5px at 40% 60%, white, transparent 50%),
+    radial-gradient(1px 1px at 80% 80%, white, transparent 50%),
+    radial-gradient(1px 1px at 10% 75%, white, transparent 50%),
+    radial-gradient(1.5px 1.5px at 55% 45%, #a780ff, transparent 50%),
+    radial-gradient(1px 1px at 90% 50%, #4fe3ff, transparent 50%),
+    radial-gradient(1px 1px at 35% 90%, #ff4fd8, transparent 50%);
+  background-size: 320px 320px;
+  opacity: 0.55;
+  animation: drift 240s linear infinite;
+}
+.starfield::after {
+  background-size: 220px 220px;
+  opacity: 0.35;
+  animation-duration: 360s;
+  animation-direction: reverse;
+}
+@keyframes drift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-100px, -200px); }
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(26, 15, 58, 0.65) 0%, rgba(13, 8, 32, 0.85) 100%);
+  border: 1px solid rgba(167, 128, 255, 0.18);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+}
+
+.glow-border {
+  position: relative;
+}
+.glow-border::before {
+  content: "";
+  position: absolute; inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(167, 128, 255, 0.6), rgba(79, 227, 255, 0.4), rgba(255, 79, 216, 0.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Subtle floating animation for "planet" cards */
+.float-slow { animation: float 9s ease-in-out infinite; }
+.float-med { animation: float 7s ease-in-out infinite; }
+.float-fast { animation: float 5s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #a780ff 0%, #4fe3ff 50%, #ff4fd8 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgba(13, 8, 32, 0.5); }
+::-webkit-scrollbar-thumb { background: rgba(167, 128, 255, 0.35); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(167, 128, 255, 0.55); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.625rem 1.1rem; border-radius: 999px;
+  font-weight: 500; font-size: 0.9rem;
+  background: linear-gradient(135deg, rgba(91, 61, 245, 0.4), rgba(45, 27, 94, 0.7));
+  border: 1px solid rgba(167, 128, 255, 0.45);
+  color: #e4e1f4;
+  transition: transform 120ms ease, box-shadow 200ms ease, background 200ms ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(167, 128, 255, 0.35);
+  background: linear-gradient(135deg, rgba(91, 61, 245, 0.6), rgba(91, 61, 245, 0.35));
+}
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(167, 128, 255, 0.3);
+}
+
+/* Pills (category chips) */
+.pill {
+  display: inline-flex; align-items: center;
+  padding: 0.2rem 0.6rem; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Recharts tooltip styling */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: rgba(13, 8, 32, 0.95) !important;
+  border: 1px solid rgba(167, 128, 255, 0.4) !important;
+  border-radius: 8px !important;
+  color: #e4e1f4 !important;
+}
