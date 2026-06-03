@@ -239,6 +239,49 @@ export function ControlCenterClient({ months, series, mainSeries, monthData }: P
         </div>
       </div>
 
+      {/* === WHAT'S COUNTED — explainer panel === */}
+      <details className="glass rounded-2xl p-4 text-sm group">
+        <summary className="cursor-pointer list-none flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <span className="text-base">📊</span>
+            <span className="font-medium text-white/90">What&apos;s counted in these totals</span>
+          </div>
+          <span className="text-xs text-white/40 group-open:hidden">click to expand</span>
+          <span className="text-xs text-white/40 hidden group-open:inline">click to collapse</span>
+        </summary>
+        <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div>
+            <div className="text-neon-lime uppercase tracking-widest font-semibold mb-1.5">✓ Included as spending</div>
+            <ul className="space-y-0.5 text-white/75">
+              <li>• <span className="text-white">Food &amp; Drink</span> — dining, coffee, groceries, alcohol</li>
+              <li>• <span className="text-white">Transport</span> — rideshare, transit, gas, travel</li>
+              <li>• <span className="text-white">Lifestyle</span> — shopping, entertainment, personal care, health</li>
+              <li>• <span className="text-white">Bills &amp; Recurring</span> — subscriptions, utilities, <span className="text-white font-semibold">rent</span></li>
+              <li>• <span className="text-white">Money Movement</span> — ATM cash, bank fees</li>
+              <li>• <span className="text-white">Other</span> — uncategorized + <span className="italic">Zelle outflows</span> (you paying friends)</li>
+            </ul>
+          </div>
+          <div>
+            <div className="text-neon-cyan uppercase tracking-widest font-semibold mb-1.5">↻ Adjusted</div>
+            <ul className="space-y-0.5 text-white/75">
+              <li>• <span className="text-white">Zelle inflows</span> are split equally and subtracted from the top 2 spending categories each month — heuristic for Splitwise reimbursements.</li>
+              <li>• <span className="text-white">Split transactions</span> use your share (the ◐ pill) instead of the full charge.</li>
+            </ul>
+          </div>
+          <div>
+            <div className="text-neon-rose uppercase tracking-widest font-semibold mb-1.5">✗ Excluded</div>
+            <ul className="space-y-0.5 text-white/75">
+              <li>• <span className="text-white">Education</span> — tuition would dominate every chart. Still visible in the transaction list, just not in totals.</li>
+              <li>• <span className="text-white">Income</span> — incoming wires, paychecks.</li>
+              <li>• <span className="text-white">Transfers in</span> from yourself (savings, etc.).</li>
+            </ul>
+          </div>
+        </div>
+        <div className="mt-3 pt-3 border-t border-white/10 text-xs text-white/50">
+          The <span className="text-white">Total</span> overlay on the chart sums every &ldquo;included&rdquo; bucket, so rent and Zelle-paid spending are both in there.
+        </div>
+      </details>
+
       {/* === TREND CHART (across all months) === */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="lg:col-span-2 glass rounded-2xl p-4">
